@@ -70,7 +70,178 @@ code {
 }
 
 /* ===== 暗色模式微调 ===== */
-[data-theme="dark"] .card {
+
+/* ===== 读书笔记四段专属样式 ===== */
+.post-content h2[id="核心命题"],
+.post-content h2[id="书中例子"],
+.post-content h2[id="书中摘录"],
+.post-content h2[id="一句话总结"] {
+  display: flex;
+  align-items: center;
+  padding: 0.45em 0.9em;
+  border-radius: 10px;
+  border-left: 4px solid #b5651d;
+  border-bottom: none;
+  font-size: 1.12em;
+  margin-top: 1.8em;
+}
+
+.post-content h2[id="核心命题"] {
+  background: rgba(181, 101, 29, 0.10);
+  border-left-color: #b5651d;
+}
+.post-content h2[id="核心命题"]::before { content: "◈ "; color: #b5651d; }
+
+.post-content h2[id="书中例子"] {
+  background: rgba(140, 109, 79, 0.10);
+  border-left-color: #8c6d4f;
+}
+.post-content h2[id="书中例子"]::before { content: "✎ "; color: #8c6d4f; }
+
+.post-content h2[id="书中摘录"] {
+  background: rgba(160, 82, 45, 0.09);
+  border-left-color: #a0522d;
+}
+.post-content h2[id="书中摘录"]::before { content: "❝ "; color: #a0522d; }
+
+.post-content h2[id="一句话总结"] {
+  background: #5c4433;
+  color: #fdf8f2;
+  border-left-color: #d98b4a;
+}
+.post-content h2[id="一句话总结"]::before { content: "✦ "; color: #f0c48a; }
+
+/* 书中摘录下的引用块加暖色修饰 */
+.post-content h2[id="书中摘录"] ~ blockquote {
+  border-left: 3px solid #b5651d;
+  background: rgba(181, 101, 29, 0.05);
+  border-radius: 0 10px 10px 0;
+}
+
+
+/* ===== 首页每日一句书摘卡片 ===== */
+.daily-quote-card {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, rgba(181, 101, 29, 0.08), rgba(140, 109, 79, 0.05));
+  border-left: 4px solid #b5651d;
+  position: relative;
+}
+.daily-quote-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: #b5651d;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.daily-quote-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-color);
+  margin: 0 0 0.5rem;
+}
+.daily-quote-source {
+  font-size: 0.82rem;
+  color: var(--sec-text-color);
+  text-align: right;
+}
+.daily-quote-refresh {
+  position: absolute;
+  top: 1rem;
+  right: 1.1rem;
+  border: none;
+  background: transparent;
+  color: #b5651d;
+  cursor: pointer;
+  font-size: 0.8rem;
+  opacity: 0.75;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.daily-quote-refresh:hover { opacity: 1; transform: rotate(90deg); }
+
+/* ===== 书架页 ===== */
+.bookshelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.6rem;
+  margin: 1.8rem 0;
+}
+.book-card {
+  text-align: center;
+  text-decoration: none !important;
+  color: inherit;
+  transition: transform 0.25s ease;
+}
+.book-card:hover { transform: translateY(-6px); }
+.book-cover {
+  height: 240px;
+  border-radius: 6px 10px 10px 6px;
+  background: linear-gradient(150deg, #6b4e3a, #3f2d22);
+  box-shadow: -6px 6px 16px rgba(63, 45, 34, 0.25), inset 6px 0 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.2rem;
+  color: #fdf8f2;
+  position: relative;
+}
+.book-cover::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.book-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+.book-author {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  margin-top: 0.8rem;
+}
+.book-meta {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--sec-text-color);
+}
+.book-empty {
+  border: 2px dashed rgba(140, 109, 79, 0.35);
+  background: transparent;
+  color: var(--sec-text-color);
+  box-shadow: none;
+}
+
+/* ===== 暗色模式适配（Fluid 用 data-user-color-scheme / prefers-color-scheme，非 data-theme） ===== */
+[data-user-color-scheme="dark"] .card {
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
   border-color: rgba(255, 255, 255, 0.05);
+}
+[data-user-color-scheme="dark"] .post-content h2[id="核心命题"],
+[data-user-color-scheme="dark"] .post-content h2[id="书中例子"],
+[data-user-color-scheme="dark"] .post-content h2[id="书中摘录"] {
+  background: rgba(255, 255, 255, 0.06);
+}
+[data-user-color-scheme="dark"] .post-content h2[id="一句话总结"] {
+  background: #6b4e3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-user-color-scheme]) .card {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+  :root:not([data-user-color-scheme]) .post-content h2[id="核心命题"],
+  :root:not([data-user-color-scheme]) .post-content h2[id="书中例子"],
+  :root:not([data-user-color-scheme]) .post-content h2[id="书中摘录"] {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  :root:not([data-user-color-scheme]) .post-content h2[id="一句话总结"] {
+    background: #6b4e3a;
+  }
 }
